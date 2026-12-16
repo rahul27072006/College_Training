@@ -1,0 +1,498 @@
+-----------------------------------------Biggest among three numbers using ternary operator-----
+
+Program:
+
+import java.util.*;
+public class Main {
+    public static void main(String[] args) {
+      Scanner sc = new Scanner(System.in);
+      int a = sc.nextInt();
+      int b = sc.nextInt();
+      int c = sc.nextInt();
+      int big = (a>b && a>c)?a:(b>c)?b:c;
+      System.out.println(big);
+    }
+}
+
+-------------------------------------------------if condition example program(Only using If statement)-----
+
+program:
+
+import java.util.*;
+public class Main {
+    public static void main(String[] args) {
+      Scanner sc = new Scanner(System.in);
+      int a = sc.nextInt();
+      if(a%3==0){
+        System.out.println("Hi");
+      }
+      if(a%5==0){
+        System.out.println("Hello");
+      }
+    }
+}
+
+--------------------------------------------------Finding Odd or Even(Without the use of "%"-----
+
+program:
+
+method 1: (Using 
+
+import java.util.*;
+public class Main {
+    public static void main(String[] args) {
+      Scanner sc = new Scanner(System.in);
+      int a = sc.nextInt();
+      if((a/2)*2==a){
+        System.out.println("Even");
+      }
+      else{
+        System.out.println("Odd");
+      }
+    }
+}
+
+method 2:
+
+import java.util.*;
+public class Main {
+    public static void main(String[] args) {
+      Scanner sc = new Scanner(System.in);
+      int a = sc.nextInt();
+      if((a&1)==0){
+        System.out.println("Even");
+      }
+      else{
+        System.out.println("Odd");
+      }
+    }
+}
+
+
+----------------------------------------------------Nested If Problem Statement-----
+
+The Shopping Festival
+
+Problem Statement:
+
+A shopping mall named Royal Trends is organizing a grand shopping festival during the holiday season. The management announces that customers will receive discounts based on the total amount of their purchases. Customers purchasing products worth less than ₹1,000 will not receive any discount. Customers spending between ₹1,000 and ₹4,999 will receive a 10% discount, while customers spending between ₹5,000 and ₹9,999 will receive a 20% discount. Customers whose purchases reach ₹10,000 or more will receive a 30% discount.
+
+A cashier named Divya is responsible for calculating the final bills, but the increasing number of customers makes manual calculations difficult. She requests the development team to create an automated billing application.
+
+Given the total purchase amount of a customer, write a Java program to calculate the discount amount and the final amount payable.
+
+Sample Input 1:
+
+800
+
+Sample Output 1:
+
+Discount: 0
+
+Final Amount: 800
+
+Sample Input 2:
+
+3000
+
+Sample Output 2:
+
+Discount: 300
+
+Final Amount: 2700
+
+Sample Input 3:
+
+12000
+
+Sample Output 3:
+
+Discount: 3600
+
+Final Amount: 8400
+
+Constraints:
+
+0 ≤ Purchase Amount ≤ 1000000
+
+Use conditional statements.
+
+Calculate the discount based on the applicable purchase range.
+
+
+Answer:
+
+import java.util.*;
+public class Main {
+    public static void main(String[] args) {
+      Scanner sc = new Scanner(System.in);
+      int a = sc.nextInt();
+      int b = sc.nextInt();
+      if(b!=0){
+        if(a%b==0){
+          int c=a/b;
+          System.out.println("Divisible");
+          System.out.println("Quotient= "+c);
+          if(c%2==0){
+            System.out.println("Even Quotient");
+          }
+          else{
+            System.out.println("Odd quotient");
+          }
+        }
+        else{
+          System.out.println("Not Divisible");
+        }
+      }
+      else{
+        System.out.println("Not Divisible");
+      }
+    }
+}
+
+
+------------------------------------------------Else if Problem statement-----
+
+The Shopping Festival
+
+Problem Statement:
+
+A shopping mall named Royal Trends is organizing a grand shopping festival during the holiday season. The management announces that customers will receive discounts based on the total amount of their purchases. Customers purchasing products worth less than ₹1,000 will not receive any discount. Customers spending between ₹1,000 and ₹4,999 will receive a 10% discount, while customers spending between ₹5,000 and ₹9,999 will receive a 20% discount. Customers whose purchases reach ₹10,000 or more will receive a 30% discount.
+
+A cashier named Divya is responsible for calculating the final bills, but the increasing number of customers makes manual calculations difficult. She requests the development team to create an automated billing application.
+
+Given the total purchase amount of a customer, write a Java program to calculate the discount amount and the final amount payable.
+
+Sample Input 1:
+
+800
+
+Sample Output 1:
+
+Discount: 0
+
+Final Amount: 800
+
+Sample Input 2:
+
+3000
+
+Sample Output 2:
+
+Discount: 300
+
+Final Amount: 2700
+
+Sample Input 3:
+
+12000
+
+Sample Output 3:
+
+Discount: 3600
+
+Final Amount: 8400
+
+Constraints:
+
+0 ≤ Purchase Amount ≤ 1000000
+
+Use conditional statements.
+
+Calculate the discount based on the applicable purchase range.
+
+
+
+Answer:
+
+import java.util.*;
+public class Main {
+    public static void main(String[] args) {
+      Scanner sc = new Scanner(System.in);
+            int a = sc.nextInt();
+      if(a<1000){
+        int dis=0;
+        System.out.println("Discount = "+dis);
+        System.out.println("Final amount = "+a);
+      }
+      else if(a>=1000 && a<5000){
+        int dis=a*10/100;
+        System.out.println("Discount = "+dis);
+        System.out.println("Final amount = "+(a-dis));
+      }
+      else if(a>=5000 && a<10000){
+        int dis = a*20/100;
+        System.out.println("Discount = "+dis);
+        System.out.println("Final amount = "+(a-dis));
+      }
+      else if(a>=10000){
+        int dis = a*30/100;
+        System.out.println("Discount = "+dis);
+        System.out.println("Final amount = "+(a-dis));
+      }
+      else{
+        System.out.println("Enter amount correctly");
+      }
+    }
+}
+
+
+
+----------------------------------------------------------------------------while loop (infinite loop Example)------
+
+Program:
+
+public class MainClass {
+  public static void main(String[] args) {
+    int i = 1;
+    while(i!=0)
+    i++;
+    System.out.println(i);
+  }
+}
+
+------------------------------------------------------------------------------Tricky Do-While Program-----
+
+Program:
+
+import java.util.*;
+public class Main {
+    public static void main(String[] args) {
+      int i=0;
+      while(i<8){
+        do{
+          i++;
+          if(i==3)
+          break;
+          System.out.println(i);
+        }while(i<5);
+      }
+    }
+}
+
+
+---------------------------------------------------------------------While problem-----
+
+The Secret Research Laboratory
+
+Problem Statement:
+
+A research laboratory named Quantum Labs is developing a numerical verification system for its experimental equipment. Every machine receives a unique identification number, and the laboratory believes that certain numbers possess a special mathematical property.
+
+The verification system first calculates the square of the entered number. It then separates the squared result into two portions. The right-hand portion must contain the same number of digits as the original number, while the remaining digits form the left-hand portion.
+
+The system adds these two portions together. If the resulting value matches the original identification number, the equipment is classified as successfully verified.
+
+The laboratory scientist, Dr. Evelyn, asks a software engineer named Martin to implement this verification mechanism.
+
+Given a number, determine whether it satisfies the laboratory's mathematical verification rule.
+
+Sample Input 1:
+
+45
+
+Sample Output 1:
+
+Verified
+
+Sample Input 2:
+
+55
+
+Sample Output 2:
+
+Verified
+
+Sample Input 3:
+
+23
+
+Sample Output 3:
+
+Not Verified
+
+Constraints:
+
+1 ≤ N ≤ 100000
+
+Do not convert numbers into strings.
+
+Use mathematical operations to separate the squared value.
+
+Handle different digit lengths.
+
+
+Answer:
+
+import java.util.*;
+public class Main {
+    public static void main(String[] args) {
+      Scanner sc = new Scanner(System.in);
+      int a = sc.nextInt();
+      int a1=a;
+      int b = a*a;
+      int c = b%100;
+      int d = b/100;
+      int sum=c+d;
+      int len=0;
+      while(a>0){
+        len++;
+        a=a/10;
+      }
+      if(sum==a)
+      System.out.println("Verified");
+      else
+      System.out.println("Not verified");
+    }
+}
+
+
+
+-----------------------------------------------------------------------------------Problem Statement-----
+
+The Endless Energy Machine
+
+Problem Statement:
+
+Dr. Vikram and his research assistants, Elena and Joshua, are developing an experimental machine that transforms numerical energy codes. Whenever a number is supplied to the machine, it separates the individual digits, calculates the square of each digit, and combines the results by adding them together. The newly generated value is then supplied back into the machine, and the same transformation continues repeatedly.
+
+During their experiments, Elena discovers that certain energy codes eventually produce the value 1, while others repeatedly generate the same sequence of values without ever reaching 1. The research team considers a machine stable only when its energy code eventually reaches 1. Joshua is assigned to develop a program that determines whether a given energy code leads to a stable condition or becomes trapped in an endless cycle.
+
+Help Joshua develop a Java program that displays Stable if the transformation eventually reaches 1; otherwise, display Unstable.
+
+Sample Input
+
+	
+
+Sample Output
+
+
+
+
+19
+
+	
+
+Stable
+
+
+
+
+2
+
+	
+
+Unstable
+
+
+
+
+7
+
+	
+
+Stable
+
+Sample Explanation:
+
+For input 19:
+
+Constraints:
+
+1 ≤ N ≤ 10⁹
+
+Do not use arrays or collections to detect repeated values.
+
+Do not convert the number into a String.
+
+The program must terminate even when the value never reaches 1.
+
+
+Program:
+
+import java.util.*;
+public class Main {
+    public static void main(String[] args) {
+      int sum;
+      Scanner sc = new Scanner(System.in);
+      int a = sc.nextInt();
+      while(a>9){
+        sum=0;
+        while(a>0){
+          sum = sum+(a%10)*(a%10);
+          a=a/10;
+        }
+        a=sum;
+      }
+      if(a==1)
+      System.out.println("Stable");
+      else
+      System.out.println("Not Stable");
+    }
+}
+
+
+
+----------------------------------------------------------------------------------------------Problem Statement----
+
+The Prisoner's Escape Challenge
+
+Problem Statement:
+
+An ancient kingdom has a prison containing a long corridor of numbered cells. During a special celebration, King Alexander decides to release prisoners through an unusual procedure. Initially, every cell is locked. The king appoints several guards, and each guard is assigned a number starting from 1.
+
+The first guard changes the lock status of every cell. The second guard changes the status of every second cell, the third guard changes the status of every third cell, and the process continues until the final guard changes the status of the last cell. Whenever a guard visits a locked cell, it becomes unlocked, and whenever an unlocked cell is visited, it becomes locked again.
+
+The prison supervisor, Marcus, wants to determine which prisoners will be released after all the guards complete their duties.
+
+Given the total number of cells, display the cell numbers that remain unlocked in ascending order, followed by the total number of released prisoners.
+
+Sample Input 1:
+
+10
+
+Sample Output 1:
+
+1 4 9
+
+Count: 3
+
+Sample Input 2:
+
+25
+
+Sample Output 2:
+
+1 4 9 16 25
+
+Count: 5
+
+Sample Input 3:
+
+5
+
+Sample Output 3:
+
+1 4
+
+Count: 2
+
+Constraints:
+
+1 ≤ N ≤ 10⁹
+
+The number of guards is equal to the number of cells.
+
+Do not use arrays to maintain cell status.
+
+Do not use Math.sqrt().
+
+Avoid simulating every guard's movement individually.
+
+
+
+program:
+
+
+
+
