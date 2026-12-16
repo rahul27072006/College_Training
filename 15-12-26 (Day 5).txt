@@ -250,7 +250,7 @@ public static void main(String[] args) {
 }
 
 
--------------------------------------
+-------------------------------------Today's Task------------------------------------------------------
 
 Program:
 
@@ -277,7 +277,6 @@ public class Armstrong {
 }
 
 
------------------------------
 
 Program:
 
@@ -308,7 +307,6 @@ public class Palindrome {
 }
 
 
------------------------------------------
 
 Program:
 
@@ -326,8 +324,6 @@ public class Main {
         System.out.println(countLamps(n));
     }
 }
-
--------------------------------------------------
 
 
 Program:
