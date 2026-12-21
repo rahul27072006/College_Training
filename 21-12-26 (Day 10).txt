@@ -1,0 +1,127 @@
+----------------------------------------------------------------String
+
+Problem:
+
+Input ->  abc4sab3
+
+output -> abcabcabcabcsabsabsab
+
+
+Program:
+
+import java.util.*;
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        String s=sc.next();
+        int i=0;
+        int j=0;
+        int len=s.length();
+        String res="",temp="";
+        while(j<len){
+          char ch=s.charAt(j);
+          if(ch>='0' && ch<='9'){
+           int lt=temp.length();
+            if(lt==0 && j<len)
+            temp=temp+s.substring(i,j);
+            else{
+              int n=0;
+              while(j<len && s.charAt(j)>='0' && s.charAt(j)<='9'){              
+                n=n*10+(s.charAt(j)-'0');
+                j++;
+              }
+              while(n>0){
+                res=res+temp;
+                n--;
+              }
+              i=j;
+              temp="";       
+            }
+          }
+          else
+          j++;
+        }
+        System.out.println(res);
+    }
+}
+
+
+-----------------------------------------------------------------pangram----------------
+
+program:
+
+import java.util.*;
+public class Main {
+    public static void main(String[] args) {
+      Scanner sc=new Scanner(System.in);
+      String s1=sc.nextLine();
+      String s=s1.toLowerCase();
+      int arr[] = new int[26];
+      for(int i=0;i<s.length();i++){
+        char ch=s.charAt(i);
+        if(ch==' ')
+        continue;
+        arr[ch-'a']++;
+      }
+      for(int i=0;i<26;i++){
+        if(arr[i]==0){
+          System.out.println("not pangram");
+          System.exit(0);
+        }
+      }
+      System.out.println("pangram");
+    }
+}
+
+
+-----------------------------------------------------------------anagram----------------
+
+Program:
+
+
+
+
+
+-------------------------------------------------------------Lexicographically palindrome String---------
+
+Program:
+
+import java.util.*;
+public class Main {
+    public static void main(String[] args) {
+      Scanner sc=new Scanner(System.in);
+      String a=sc.nextLine();
+      int freq[]=new int [26];
+      for(int i=0;i<a.length();i++){
+        freq[a.charAt(i)-'a']++;        
+      }
+      int count=0,ind=0;
+      for(int i=0;i<26;i++){
+        if(freq[i]%2!=0){
+          count++;
+          ind=i;
+        }
+      }
+        if(count<=1){
+          String mid="",st="",end="";
+          if(count==1){
+          mid=mid+(char)(97+ind);
+          freq[ind]--;
+          }
+          for(int i=0;i<26;i++){
+            if(freq[i]!=0){
+              int n=freq[i]/2;
+              while(n>0){
+                st=st+(char)(97+i);
+                end=(char)(97+i)+end;
+                n--;
+              }
+            }
+          }
+          String res=(st+mid+end);
+          System.out.println(res);
+        }
+        else
+        System.out.println("Not Posible.");
+  }
+}
