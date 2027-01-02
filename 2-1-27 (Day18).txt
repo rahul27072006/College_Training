@@ -1,0 +1,331 @@
+---------------------------------------------Single Linked List (Inserting element in the Beginning)-------------------------------------------
+
+
+Program:
+
+import java.util.*;
+class Node{
+  int data;
+  Node next;
+  public Node(int d){
+    data = d;
+    next = null;
+  }
+}
+public class Main {
+    public static void main(String[] args) {
+      int i;
+      Scanner sc = new Scanner(System.in);
+      Node head = null;
+      for(i=0;i<5;i++){
+        int d = sc.nextInt();
+        head = insertBegin(head, d);
+      }
+      display(head,i);
+    }
+    public static Node insertBegin(Node head, int d){
+      Node nn = new Node(d);
+      if(head == null){
+        head = nn;
+        return head;
+      }
+      nn.next = head; 
+      head = nn;
+      return head;
+    }
+    public static void display(Node head,int i){
+      Node temp = head;
+      while(temp!=null){
+        System.out.print(temp.data);
+        i--;
+        temp = temp.next;
+        if(i!=0)
+        System.out.print("->");
+      }
+    }
+}
+
+
+------------------------------------Single Linked List (Insertion, Deletion,)------------------------------------
+
+Program 1:
+
+import java.util.Scanner;
+
+class Node {
+    int data;
+    Node next;
+
+    public Node(int d) {
+        data = d;
+        next = null;
+    }
+
+    }
+class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        Node head = null;
+        for (int i = 0; i < 5; i++) {
+            int d = sc.nextInt();
+            head = insertBegin(head, d);
+        }
+        int choice = sc.nextInt();
+        switch (choice) {
+            case 0:
+                break;
+            case 1:
+                head = deleteBegin(head);
+                break;
+            case 2:
+                int p = sc.nextInt();
+                head = deleteMid(head, p);
+                break;
+            case 3:
+                head = deleteEnd(head);
+                break;
+        }
+        System.gc(); 
+        display(head);
+        System.out.println();
+        sc.close();
+    }
+    public static Node deleteBegin(Node head) {
+        if (head == null) {
+            System.out.println("List is empty");
+            return null;
+        }
+        Node temp = head;
+        head = head.next;
+        temp.next = null; 
+        return head;
+    }
+    public static Node deleteMid(Node head, int p) {
+        int size = getSize(head);
+        if (head == null) {
+            System.out.println("List is empty");
+            return null;
+        }
+        if (p < 1 || p > size) {
+            System.out.println("Position not possible");
+            return head;
+        }
+        if (p == 1) {
+            return deleteBegin(head);
+        }
+        if (p == size) {
+            return deleteEnd(head);
+        }
+        Node temp = head;
+        for (int i = 1; i < p - 1; i++) {
+            temp = temp.next;
+        }
+        Node del = temp.next;
+        temp.next = del.next;
+        del.next = null;
+        return head;
+    }
+    public static Node deleteEnd(Node head) {
+        if (head == null) {
+            System.out.println("List is empty");
+            return null;
+        }
+        if (head.next == null) {
+            return null;
+        }
+        Node temp = head;
+        while (temp.next.next != null) {
+            temp = temp.next;
+        }
+        temp.next = null; 
+        return head;
+    }
+    public static int getSize(Node head) {
+        int count = 0;
+        Node temp = head;
+        while (temp != null) {
+            count++;
+            temp = temp.next;
+        }
+        return count;
+    }
+    public static Node insertBegin(Node head, int d) {
+        Node nn = new Node(d);
+        nn.next = head;
+        return nn;
+    }
+    public static void display(Node head) {
+        Node temp = head;
+        while (temp != null) {
+            System.out.print(temp.data);
+            if (temp.next != null) {
+                System.out.print("->");
+            }
+            temp = temp.next;
+        }
+    }
+}
+
+
+Program 2:
+
+import java.util.*;
+class Node{
+  int data;
+  Node next;
+  public Node(int d){
+    data=d;
+    next=null;
+  }
+}
+public class Main{
+    public static void main(String[] args){
+      Scanner sc=new Scanner(System.in);
+      Node head=null;
+      int ch;
+      int n = sc.nextInt();
+      for(int i=0;i<n;i++){
+        int d=sc.nextInt();
+        head=insertBegin(head,d);
+      }
+      display(head);
+      do{
+        ch = sc.nextInt();
+        switch(ch){
+          case 1:
+          int d=sc.nextInt();
+          head=insertBegin(head,d);
+          display(head);
+          break;
+          case 2:
+          d = sc.nextInt();
+          head=insertEnd(head,d);
+          display(head);
+          break;
+          case 3:
+          d = sc.nextInt();
+          int pos=sc.nextInt();
+          head=insertMid(head,d,pos);
+          display(head);
+          break;
+          case 4:
+          head = deleteBegin(head);
+          display(head);
+          break;
+        }
+      }while(ch!=5);
+    }
+    public static Node insertBegin(Node head,int d){
+      Node nn=new Node(d);
+      if(head==null){
+        head=nn;
+        return head;
+      }
+      nn.next=head;
+      head=nn;
+      return head;
+    }
+    public static void display(Node head){
+      Node temp=head;
+      while(temp!=null){
+        System.out.print(temp.data);
+        if(temp.next!=null)
+        System.out.print("-->");
+        temp=temp.next;
+      }
+    }
+    public static Node insertEnd(Node head,int d){
+      Node nn=new Node(d);
+      if(head==null){
+        head=nn;
+        return head;
+      }
+      Node temp=head;
+      while(temp.next!=null)
+        temp=temp.next;
+        temp.next=nn;
+        return head;
+    }
+    public static Node insertMid(Node head,int d,int pos){
+      Node nn=new Node(d);
+      if(head==null){
+        head=nn;
+        return head;
+      }
+      int count=0;
+      Node temp=head;
+      while(temp!=null){
+        count++;
+        temp=temp.next;
+      }
+        if(pos>count+1 || pos<1){
+        System.out.println("Impossible");
+        return head;
+        }
+      if(pos==1){
+        head=insertBegin(head,d);
+        return head;
+      }
+      if(pos==count+1){
+        head=insertEnd(head,d);
+        return head;
+      }
+      Node temp1=head;
+      for(int i=0;i<pos-2;i++)
+        temp1=temp1.next;
+        nn.next=temp1.next;
+        temp1.next=nn;
+        return head;
+    }
+    public static Node deleteBegin(Node head) {
+        if (head == null) {
+            System.out.println("List is empty");
+            return null;
+        }
+        Node temp = head;
+        head = head.next;
+        temp.next = null; 
+        return head;
+    }
+    // public static Node deleteMid(Node head, int p) {
+    //     int size = getSize(head);
+    //     if (head == null) {
+    //         System.out.println("List is empty");
+    //         return null;
+    //     }
+    //     if (p < 1 || p > size) {
+    //         System.out.println("Position not possible");
+    //         return head;
+    //     }
+    //     if (p == 1) {
+    //         return deleteBegin(head);
+    //     }
+    //     if (p == size) {
+    //         return deleteEnd(head);
+    //     }
+    //     Node temp = head;
+    //     for (int i = 1; i < p - 1; i++) {
+    //         temp = temp.next;
+    //     }
+    //     Node del = temp.next;
+    //     temp.next = del.next;
+    //     del.next = null;
+    //     return head;
+    // }
+    // public static Node deleteEnd(Node head) {
+    //     if (head == null) {
+    //         System.out.println("List is empty");
+    //         return null;
+    //     }
+    //     if (head.next == null) {
+    //         return null;
+    //     }
+    //     Node temp = head;
+    //     while (temp.next.next != null) {
+    //         temp = temp.next;
+    //     }
+    //     temp.next = null; 
+    //     return head;
+    // }
+}
+
